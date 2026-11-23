@@ -1,22 +1,22 @@
 # 声明与致谢
 
-本文件分两部分：当前版本 Suzu-UER6-KD500 的来源，以及 Suzu-2.x 各版本的来源。
+本文件分两部分：以 UER 预训练权重为起点的 Suzu-UER 系列（Suzu-UER6-PG200、Suzu-UER12-PG100 和 Suzu-UER6-KD500）的来源，以及 Suzu-2.x 各版本的来源。
 
-## Suzu-UER6-KD500
+## Suzu-UER 系列
 
 ### 预训练权重
 
-本模型的起点是 UER 团队发布的中文 GPT-2 6 层版 [uer/gpt2-distil-chinese-cluecorpussmall](https://huggingface.co/uer/gpt2-distil-chinese-cluecorpussmall)（提交 `c98ef62`），在 CLUECorpusSmall 上预训练。本项目裁剪了词表并继续训练，见模型卡。
+Suzu-UER6 的起点是 UER 团队发布的中文 GPT-2 6 层版 [uer/gpt2-distil-chinese-cluecorpussmall](https://huggingface.co/uer/gpt2-distil-chinese-cluecorpussmall)（提交 `c98ef62`），Suzu-UER12 的起点是 12 层版 [uer/gpt2-chinese-cluecorpussmall](https://huggingface.co/uer/gpt2-chinese-cluecorpussmall)（提交 `c2c0249`），都在 CLUECorpusSmall 上预训练。本项目裁剪了词表并继续训练，见各模型卡。
 
-该权重的发布页、模型文件和 UER 的模型库都没有写明权重的许可。UER 的代码仓库 [UER-py](https://github.com/dbiir/UER-py) 现为 Apache-2.0，2020 年维护者在 [issue #64](https://github.com/dbiir/UER-py/issues/64) 中答复项目使用 MIT 许可，但没有提到预训练权重。因此本模型暂不标注许可，取得明确说法后再更新。使用时请保留对 UER 团队的署名。
+该权重的发布页、模型文件和 UER 的模型库都没有写明权重的许可。UER 的代码仓库 [UER-py](https://github.com/dbiir/UER-py) 现为 Apache-2.0，2020 年维护者在 [issue #64](https://github.com/dbiir/UER-py/issues/64) 中答复项目使用 MIT 许可，但没有提到预训练权重。因此这些模型暂不标注许可，取得明确说法后再更新。使用时请保留对 UER 团队的署名。
 
 ### 训练数据
 
-训练句子取自 MNBVC（Hugging Face 数据集 `liwu/MNBVC`，MIT）的北大树洞、天涯和知乎分片，评测句子取自另外三个没有用于训练的分片。另有 1.5 万道题取自 Suzu-2.4 的简拼训练题，来源见下文的 Suzu-2.x。仓库与权重都不含语料原文。
+训练句子和继续预训练语料取自 MNBVC（Hugging Face 数据集 `liwu/MNBVC`，MIT）的北大树洞、天涯和知乎分片，评测句子取自另外三个没有用于训练的分片。另有 1.5 万道题取自 Suzu-2.4 的简拼训练题，来源见下文的 Suzu-2.x。仓库与权重都不含语料原文。
 
 ### 教师与词库
 
-- 教师：Qwen3.5-4B-Base（Qwen 团队，Apache-2.0）给训练题的候选打分。仓库不含教师权重。
+- 教师：只有 Suzu-UER6-KD500 使用教师，由 Qwen3.5-4B-Base（Qwen 团队，Apache-2.0）给训练题的候选打分。Suzu-UER6-PG200 和 Suzu-UER12-PG100 只用语料原文和原词训练，不使用教师。仓库不含教师权重。
 - 词库：候选词取自白霜拼音（[rime-frost](https://github.com/gaboolic/rime-frost)，GPL-3.0）和雾凇拼音（[rime-ice](https://github.com/iDvel/rime-ice)，GPL-3.0）的词库，只用词条和权重作为候选，权重不含词库原文。
 
 ## Suzu-2.x
