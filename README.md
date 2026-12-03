@@ -47,7 +47,7 @@ Suzu-2.x 的模型卡（`MODEL_CARD.md`、`MODEL_CARD_2.1.md`、`MODEL_CARD_2.4.
 
 模型为 GGUF（gpt2 架构），词表为单独的 `*.vocab.txt`，一行一个字符，行号即编号：0 为填充，1 为未知，2 为句首。打分时，输入为句首符、上文最后至多 30 个字和候选的字，候选得分为各字对数概率之和。模型不使用 llama.cpp 的分词器，推理端须自行把字符映射成编号。
 
-`tools/student_check.cpp` 是核对数值的最小示例。完整的输入法集成见 [suzu-ime](https://github.com/1zumiii/suzu-ime)：推理核心、Rime 的 Lua 过滤器，以及 macOS、Windows 与 Android 三端接入。雾凇拼音的词库与配置见 [rime-suzu](https://github.com/1zumiii/rime-suzu)。
+`tools/diag/student_check.cpp` 是核对数值的最小示例。完整的输入法集成见 [suzu-ime](https://github.com/1zumiii/suzu-ime)：推理核心、Rime 的 Lua 过滤器，以及 macOS、Windows 与 Android 三端接入。雾凇拼音的词库与配置见 [rime-suzu](https://github.com/1zumiii/rime-suzu)。
 
 ## 局限
 
