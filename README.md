@@ -4,7 +4,7 @@ Suzu 是输入法用的候选排序小模型，根据上文给同一拼音下的
 
 本仓库是模型说明与训练代码。安装输入法请前往 [rime-suzu](https://github.com/1zumiii/rime-suzu)（macOS、Windows）或 [suzu-ime](https://github.com/1zumiii/suzu-ime)（Android）。
 
-当前版本为 Suzu-UER6-PG200 和 Suzu-UER12-PG100：在 UER 的中文 GPT-2 6 层版和 12 层版上裁剪词表，用论坛口语文本继续预训练，再用原词微调。在 2400 道口语两字母简拼题上，首选准确率分别为 61.9% 和 63.7%，都高于 Qwen3.5-4B-Base（60.0%）和上一版 Suzu-UER6-KD500（59.5%）。PG200 是 Android 端的默认模型。PG100 每次打分的耗时约为它的两倍，是 macOS 与 Windows 桌面端的默认模型，也适合性能较好的手机。
+当前版本为 Suzu-UER6-PG200 和 Suzu-UER12-PG100：在 UER 的中文 GPT-2 6 层版和 12 层版上裁剪词表，用论坛口语文本继续预训练，再用原词微调。在 2,400 道口语两字母简拼题上，首选准确率分别为 61.9% 和 63.7%，都高于 Qwen3.5-4B-Base（60.0%）和上一版 Suzu-UER6-KD500（59.5%）。PG200 是轻量模型，资源占用低，适合中低端或内存受限的移动设备。PG100 是高精度模型，选词准确率更高，适合桌面端及支持 i8mm 的主流移动设备。
 
 训练只使用公开语料和公开词库，不含任何个人数据。
 
@@ -14,8 +14,8 @@ Suzu 是输入法用的候选排序小模型，根据上文给同一拼音下的
 
 | 名称 | 结构 | 说明 |
 |---|---|---|
-| [Suzu-UER6-PG200](https://huggingface.co/IzumiThe3rd/Suzu-UER6-PG200) | 6 层、768 维，词表 5142 字，约 47M 参数，Q8_0 52.8 MB | 当前 Android 默认版本，模型卡见 `MODEL_CARD_UER6-PG200.md` |
-| [Suzu-UER12-PG100](https://huggingface.co/IzumiThe3rd/Suzu-UER12-PG100) | 12 层、768 维，词表同上，约 90M 参数，Q8_0 98.2 MB | 当前桌面端默认版本，准确率更高，耗时约为两倍，模型卡见 `MODEL_CARD_UER12-PG100.md` |
+| [Suzu-UER6-PG200](https://huggingface.co/IzumiThe3rd/Suzu-UER6-PG200) | 6 层、768 维，词表 5142 字，约 47M 参数，Q8_0 52.8 MB | 轻量模型，适合中低端或内存受限设备，模型卡见 `MODEL_CARD_UER6-PG200.md` |
+| [Suzu-UER12-PG100](https://huggingface.co/IzumiThe3rd/Suzu-UER12-PG100) | 12 层、768 维，词表同上，约 90M 参数，Q8_0 98.2 MB | 高精度模型，适合桌面端及主流移动设备，模型卡见 `MODEL_CARD_UER12-PG100.md` |
 | [Suzu-UER6-KD500](https://huggingface.co/IzumiThe3rd/Suzu-UER6-KD500) | 同 PG200 | 上一版，以 Qwen3.5-4B-Base 为教师蒸馏，模型卡见 `MODEL_CARD_UER6-KD500.md` |
 | [Suzu-2.4](https://huggingface.co/IzumiThe3rd/Suzu-2.4) | 12 层、512 维，词表 6000 字，约 40.9M 参数，Q8_0 43.9 MB | 早期版本，在 Suzu-2.1 上补训简拼 |
 | [Suzu-2.1](https://huggingface.co/IzumiThe3rd/Suzu-2.1) | 同上 | 在 Suzu-2 上补训口语、技术、二次元合成句子 |
