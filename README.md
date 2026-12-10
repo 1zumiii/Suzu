@@ -6,6 +6,8 @@ Suzu 是输入法用的候选排序与整句搜索小模型，根据上文与句
 
 当前版本为 Suzu-UER6-PG200 和 Suzu-UER12-PG100：在 UER 的中文 GPT-2 6 层版和 12 层版上裁剪词表，用论坛口语文本继续预训练，再用原词微调。在 2,400 道口语两字母简拼题上，首选准确率分别为 61.9% 和 63.7%，都高于 Qwen3.5-4B-Base（60.0%）和上一版 Suzu-UER6-KD500（59.5%）。PG200 是轻量模型，资源占用低，在实时计算预算内能更充分地完成长句整句搜索，适合移动端以及看重长句流畅度的用户。PG100 是高精度模型，在简拼与短词单次打分场景下准确率更高，适合算力充裕的桌面端及支持 i8mm 的主流移动设备。
 
+Pleroma 系列是配合联合推理使用的通用模型与领域专家，与 PG200 或 PG100 按权重合并打分。在独立冻结集上，正式表达、游戏、技术组合在本领域的首选准确率提高 3.7～6.5 个百分点，通用题基本不降，详见“联合推理”一节。
+
 训练只使用公开语料和公开词库，不含任何个人数据。
 
 ## 模型
@@ -16,6 +18,7 @@ Suzu 是输入法用的候选排序与整句搜索小模型，根据上文与句
 |---|---|---|
 | [Suzu-UER6-PG200](https://huggingface.co/IzumiThe3rd/Suzu-UER6-PG200) | 6 层、768 维，词表 5142 字，约 47M 参数，Q8_0 52.8 MB | 轻量模型，长句实时搜索表现更强，适合移动端与看重长句体验的用户，模型卡见 `MODEL_CARD_UER6-PG200.md` |
 | [Suzu-UER12-PG100](https://huggingface.co/IzumiThe3rd/Suzu-UER12-PG100) | 12 层、768 维，词表同上，约 90M 参数，Q8_0 98.2 MB | 高精度模型，简拼与短词单次打分更强，适合桌面端及支持 i8mm 的主流移动设备，模型卡见 `MODEL_CARD_UER12-PG100.md` |
+| [Suzu-Pleroma](https://huggingface.co/IzumiThe3rd/Suzu-Pleroma) | DiffLM V2 6 层，词表 6000 字，约 47M 参数，每个 Q8_0 55.1 MB | 联合推理用的 5 个模型：通用模型 Sophia，正式表达专家 Aletheia，游戏专家 Anthropos，技术专家 Nous 与 Nous-Mix |
 | [Suzu-UER6-KD500](https://huggingface.co/IzumiThe3rd/Suzu-UER6-KD500) | 同 PG200 | 上一版，以 Qwen3.5-4B-Base 为教师蒸馏，模型卡见 `MODEL_CARD_UER6-KD500.md` |
 | [Suzu-2.4](https://huggingface.co/IzumiThe3rd/Suzu-2.4) | 12 层、512 维，词表 6000 字，约 40.9M 参数，Q8_0 43.9 MB | 早期版本，在 Suzu-2.1 上补训简拼 |
 | [Suzu-2.1](https://huggingface.co/IzumiThe3rd/Suzu-2.1) | 同上 | 在 Suzu-2 上补训口语、技术、二次元合成句子 |
@@ -57,6 +60,22 @@ Android（Zenfone 10 亮屏，i8mm，每组 10 候选，v1.1.0 固定 2 线程 �
 | PG100 | 打分加生成 P99 | 33.8 ms | **20.9 ms** | -38% |
 | PG100 | 常驻内存 | 约 297 MB | **约 293 MB** | -1% |
 
+### 联合推理（Pleroma 系列）
+
+领域专家由同一个 DiffLM V2 底座续训得到：Aletheia 使用政务与新闻语料，Anthropos 使用游戏论坛与问答，Nous 和 Nous-Mix 从口语通才 Sophia 出发续训技术语料，Nous-Mix 混入 27% 口语语料。组合分为两个模型分数的线性加权，权重只在调参集上选定，再在冻结集上一次性验收。
+
+相对组合内通用模型单独使用的首选准确率变化（48 候选两字母简拼，括号为 95% 区间）：
+
+| 组合 | 本领域 | 通用 |
+|---|---|---:|
+| PG200 40% + Sophia 60% | 聊天 +2.58 pp | +2.32 pp |
+| PG200 70% + Aletheia 30% | 正式 +6.46 pp（+4.94，+8.05） | +0.48 pp |
+| PG200 55% + Anthropos 45% | 游戏 +3.65 pp（+2.16，+5.23） | +0.08 pp |
+| PG200 50% + Nous-Mix 50% | 技术 +4.50 pp（+2.97，+6.02） | +1.36 pp |
+| PG100 45% + Nous 55% | 技术 +4.24 pp（+2.60，+5.93） | −0.48 pp |
+
+技术收益在续训 0.5M 有效 token 时已基本到顶，游戏、正式专家在 2～5M 到顶。专家单独使用时通用分比 PG200 低 1～8 个点，所以只以组合形式使用。从 Sophia 出发的技术专家，组合后的通用分比从原始底座出发高 1.2～1.8 个点。
+
 在上文至少有 10 个字的简拼题中，PG200、PG100 和教师模型的首选准确率分别为 67.8%、69.8% 和 73.8%。完整对照见各模型卡与 [suzu-ime 技术报告](https://github.com/1zumiii/suzu-ime/blob/main/docs/technical-report.md)。
 
 Suzu-2.x 的模型卡（`MODEL_CARD.md`、`MODEL_CARD_2.1.md`、`MODEL_CARD_2.4.md`）保留作历史记录，其中的维基百科评测已不再使用。
@@ -78,7 +97,7 @@ Suzu-2.x 的模型卡（`MODEL_CARD.md`、`MODEL_CARD_2.1.md`、`MODEL_CARD_2.4.
 
 代码按 GPL-3.0 许可（`LICENSE`）。
 
-- Suzu-2.x 的权重按 CC BY-SA 4.0 许可。
+- Suzu-2.x 与 Pleroma 系列的权重按 CC BY-SA 4.0 许可。
 - Suzu-UER 系列基于 UER 的预训练权重，UER 没有写明这些权重的许可，所以暂不标注许可，见 `NOTICE.md`。
 
 ## Suzu-2.x 训练流程
