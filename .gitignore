@@ -21,3 +21,4 @@ abandoned.json
 manifest.json
 # 评测报告与训练过程记录不入库
 reports/
+.DS_Store
