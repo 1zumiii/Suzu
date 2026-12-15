@@ -50,15 +50,18 @@ Hugging Face 仓库：[IzumiThe3rd/Suzu-Pleroma](https://huggingface.co/IzumiThe
 
 ## 端侧并行性能
 
-在 Apple M1 Pro 上实测（Q8_0，≤10 候选冷打分，双 6 层组合默认 3+3 线程并行）：
+2026-12-15 实测（Android 1.8.0 / macOS 0.5.0 / Windows 0.4.0，1,293 题连续打分，默认开启 R8 权重重排，双 6 层组合 PG200 40% + Sophia 60% 并行推理）：
 
-| 配置 | 冷打分 P50 | 冷打分 P99 | 进程内存（不含 mmap 权重） |
-|---|---:|---:|---:|
-| PG200（6 层单模型） | 3.66 ms | 6.76 ms | 74～80 MB |
-| PG200 + Sophia（双 6 层并行） | **6.19 ms** | **13.21 ms** | **118～130 MB** |
-| PG100（12 层单模型） | 6.64 ms | 15.47 ms | 149 MB |
+| 平台与设备 | 配置 | P50 | P95 | P99 |
+|---|---|---:|---:|---:|
+| macOS（Apple M1 Pro，6T / 3+3T） | PG200（6 层单模型） | 2.32 ms | 3.26 ms | 5.07 ms |
+| macOS（Apple M1 Pro，6T / 3+3T） | PG200 + Sophia（双 6 层并行） | **3.23 ms** | **4.09 ms** | **4.55 ms** |
+| macOS（Apple M1 Pro，6T / 3+3T） | PG100（12 层单模型） | 4.12 ms | 5.85 ms | 7.53 ms |
+| Windows CPU（Ryzen 7 9700X，6T / 3+3T） | PG200 + Sophia（双 6 层并行） | **3.84 ms** | **4.77 ms** | **5.42 ms** |
+| Windows GPU（RTX 5070，Vulkan） | PG200 + Sophia（双 6 层并行） | **2.29 ms** | **3.47 ms** | **4.59 ms** |
+| Android（骁龙 8 Gen 2，i8mm，2+2T） | PG200 + Sophia（双 6 层并行） | **7.39 ms** | **11.75 ms** | **14.79 ms** |
 
-双 6 层组合采用并行推理时，冷打分延迟与进程内存占用均低于 12 层单模型 PG100。
+在三端实测中，双 6 层组合并行打分的延迟均低于 12 层单模型 PG100。内存占用（各平台统计口径不同，不作横比）：Windows `SuzuServer` 私有工作集 83.1 MiB（GPU 模式独占显存 336.0 MiB），macOS 推理探针 `phys_footprint` 21 MB（不含映射权重与 R8 缓存），Android 推理探针私有匿名内存 `RssAnon` 17.2 MB（映射页 `RssFile` 200.8 MB）。
 
 ## 输入输出与推理兼容性
 
