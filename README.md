@@ -103,7 +103,7 @@ Suzu 是面向端侧拼音输入法的轻量级语言模型研究项目，用于
 
 内存占用（各系统统计口径不同，不作跨平台横比）：Windows `SuzuServer` 私有工作集约 **65.0～83.1 MiB**（CPU 模式，开启 GPU 加速后独占显存 **206～336 MiB**），macOS 推理探针 `phys_footprint` 约 **12～21 MB**（不含映射权重与缓存文件），Android 推理探针私有匿名内存 `RssAnon` 约 **8.9～17.2 MB**（映射页 `RssFile` 约 99.4～200.8 MB）。
 
-完整评测条件、端到端按键延迟与 Android 场景压测见各模型卡及 [suzu-ime 技术报告](https://github.com/1zumiii/suzu-ime/blob/main/docs/technical-report.md)。
+完整评测条件与 Android 场景压测见各模型卡及 [suzu-ime 技术报告](https://github.com/1zumiii/suzu-ime/blob/main/docs/technical-report.md)。
 
 ## 模型使用与推理集成
 
